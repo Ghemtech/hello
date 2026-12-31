@@ -1,1 +1,67 @@
-<h1>Hello from me</h1>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fireworks for you</title>
+<meta name="claude:search" content="A New Year’s Eve love note. Tap the night sky to set off fireworks, each revealing a sweet line, ending with a heart-shaped burst.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#151a45;color:#fff4e6;font-family:Fraunces,Georgia,serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;pointer-events:none;box-sizing:border-box}
+h1{font-weight:300;font-size:clamp(2rem,8vw,4rem);line-height:1.2;max-width:16ch;margin:0;text-shadow:0 2px 16px #151a45}
+button{pointer-events:auto;margin-top:32px;font:600 1.1rem Fraunces,Georgia,serif;background:#ffc86b;color:#151a45;border:0;border-radius:40px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main><h1 id="t" aria-live="polite">Hey you. Tap the sky.</h1><button id="b">Light one up</button></main>
+<script>
+const lines=["Before this year ends, I need to tell you something.","Your smile is my favourite thing I saw all year.","You make ordinary days feel like a celebration.","Even when you’re annoyed with me, you’re cute.","If I could pick again, I’d still pick you.","Happy New Year, my love. I want 2027 with you."];
+const c=document.getElementById('c'),x=c.getContext('2d'),t=document.getElementById('t'),b=document.getElementById('b');
+let p=[],n=0,W,H;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListener('resize',size);
+function burst(X,Y,heart){
+ const col=['#ffc86b','#ff7d9c','#8ee6d8','#c9a7ff'][Math.random()*4|0],k=heart?140:70;
+ for(let i=0;i<k;i++){const a=i/k*Math.PI*2;let vx,vy;
+  if(heart){vx=16*Math.sin(a)**3*.3;vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.3}
+  else{const s=1+Math.random()*5;vx=Math.cos(a)*s;vy=Math.sin(a)*s}
+  p.push({x:X,y:Y,vx,vy,l:1,col:heart?'#ff6f91':col,g:heart?.01:.04})}
+}
+let rk=[],word=[],show=0,f=0;
+const stars=Array.from({length:140},()=>[Math.random(),Math.random(),Math.random()*6]);
+const rocket=(X,Y)=>rk.push({x:X,y:H,tx:X,ty:Y});
+function spell(){
+ const o=document.createElement('canvas'),g=o.getContext('2d');o.width=W;o.height=H;
+ const s=Math.min(W/5.5,120);g.font='600 '+s+'px Georgia';g.textAlign='center';g.fillText('I love you',W/2,H*.22);
+ const d=g.getImageData(0,0,W,H).data;word=[];
+ for(let y=0;y<H*.35;y+=4)for(let X=0;X<W;X+=4)if(d[(y*W+X)*4+3]>128)word.push({x:Math.random()*W,y:H,tx:X,ty:y});
+}
+function tap(X,Y){
+ const last=n>=lines.length-1;
+ rocket(X,Y);
+ t.textContent=lines[Math.min(n,lines.length-1)];n++;
+ if(last){show=1;spell();b.textContent='Watch again';if(n>lines.length){n=0;show=0;word=[];t.textContent='Hey you. Tap the sky.';b.textContent='Light one up'}}
+ else b.textContent='Another one';
+}
+c.onclick=e=>tap(e.clientX,e.clientY);
+b.onclick=()=>tap(W*(.2+Math.random()*.6),H*(.15+Math.random()*.25));
+(function draw(){
+ x.globalCompositeOperation='source-over';x.fillStyle='rgba(21,26,69,.22)';x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='lighter';
+ f++;
+ x.fillStyle='#fff4e6';for(const [a,c2,ph] of stars){x.globalAlpha=.12+.1*Math.sin(f/30+ph);x.fillRect(a*W,c2*H,2,2)}
+ if(show&&f%25==0){const X=W*(.1+Math.random()*.8);rocket(X,H*(.1+Math.random()*.5));if(f%150==0)burst(W/2,H*.75,true)}
+ x.globalAlpha=1;x.fillStyle='#ffe3a8';
+ rk=rk.filter(r=>{r.y-=Math.max(4,(r.y-r.ty)*.07);x.fillRect(r.x-1.5,r.y,3,12);if(r.y-r.ty<8){burst(r.tx,r.ty);return false}return true});
+ x.fillStyle='#ff9db5';for(const w of word){w.x+=(w.tx-w.x)*.04;w.y+=(w.ty-w.y)*.04;x.globalAlpha=.25+Math.random()*.15;x.fillRect(w.x,w.y,3,3)}
+ p=p.filter(q=>q.l>0);
+ for(const q of p){q.x+=q.vx;q.y+=q.vy;q.vx*=.96;q.vy=q.vy*.96+q.g;q.l-=.012;x.globalAlpha=Math.max(q.l,0);x.fillStyle=q.col;x.beginPath();x.arc(q.x,q.y,2.4,0,7);x.fill()}
+ x.globalAlpha=1;requestAnimationFrame(draw)
+})();
+</script>
+</body>
+</html>

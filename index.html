@@ -1,12 +1,15 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>To Someone Special ❤️</title>
+
+<title>Hi Cuddlebug ❤️</title>
 
 <style>
+
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
 
 * {
@@ -24,6 +27,8 @@ body {
     text-align: center;
 }
 
+/* STAR BACKGROUND */
+
 .stars {
     position: fixed;
     inset: 0;
@@ -35,12 +40,15 @@ body {
       radial-gradient(2px 2px at 90% 60%, white, transparent);
     background-size: 200px 200px;
     animation: twinkle 4s infinite alternate;
+    z-index: 0;
 }
 
 @keyframes twinkle {
     from { opacity: .3; }
     to { opacity: 1; }
 }
+
+/* MAIN CONTAINER */
 
 .container {
     position: relative;
@@ -50,8 +58,10 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 30px 20px;
+    padding: 35px 20px;
 }
+
+/* INTRODUCTION */
 
 .small {
     color: #ffb6d5;
@@ -73,6 +83,8 @@ h1 {
     font-weight: 300;
     color: #e8c9dc;
 }
+
+/* ENVELOPE */
 
 .envelope {
     font-size: 85px;
@@ -97,6 +109,8 @@ h1 {
     margin-top: 15px;
 }
 
+/* ROMANTIC MESSAGE */
+
 .message {
     display: none;
     max-width: 650px;
@@ -111,11 +125,18 @@ h1 {
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.message h2 {
+.message h2,
+.video-section h2 {
     font-family: 'Great Vibes', cursive;
     font-size: 45px;
     color: #ffb6d5;
@@ -137,6 +158,8 @@ h1 {
     margin-top: 20px;
 }
 
+/* BUTTON */
+
 button {
     margin-top: 25px;
     padding: 13px 25px;
@@ -146,18 +169,67 @@ button {
     color: white;
     cursor: pointer;
     font-family: inherit;
+    font-size: 14px;
     transition: .3s;
 }
 
 button:hover {
     background: #ff4c9b;
     box-shadow: 0 0 20px #ff4c9b;
+    transform: scale(1.05);
 }
+
+/* VIDEO SURPRISE */
+
+.video-section {
+    display: none;
+    max-width: 700px;
+    width: 100%;
+    margin: 25px auto;
+    padding: 25px 20px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,182,213,.4);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(255,60,140,.2);
+    animation: appear 1s ease;
+}
+
+.video-section p {
+    color: #e8c9dc;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.video-section video {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    background: #000;
+    border-radius: 20px;
+    border: 2px solid #ffb6d5;
+    box-shadow: 0 0 30px rgba(255,76,155,.4);
+}
+
+.video-error {
+    color: #ffb6d5 !important;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.video-footer {
+    color: #ffb6d5 !important;
+    margin-top: 20px;
+}
+
+/* FLOATING HEARTS */
 
 .heart {
     position: fixed;
     bottom: -30px;
-    animation: floatUp 7s linear infinite;
+    animation: floatUp 7s linear forwards;
     pointer-events: none;
     z-index: 1;
 }
@@ -169,6 +241,8 @@ button:hover {
     }
 }
 
+/* FIREWORKS */
+
 canvas {
     position: fixed;
     inset: 0;
@@ -176,33 +250,86 @@ canvas {
     z-index: 3;
 }
 
+/* FOOTER */
+
 .footer {
     margin-top: 35px;
     color: #a98a9e;
     font-size: 10px;
+    letter-spacing: 2px;
 }
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .message {
+        padding: 28px 18px;
+    }
+
+    .message h2,
+    .video-section h2 {
+        font-size: 38px;
+    }
+
+    .message p {
+        font-size: 13px;
+    }
+
+    .video-section {
+        padding: 20px 12px;
+    }
+
+    .video-section video {
+        max-height: 65vh;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
 <div class="stars"></div>
+
 <canvas id="fireworks"></canvas>
 
 <div class="container">
 
-    <div class="small">A LITTLE SURPRISE FOR YOU ❤️</div>
+    <!-- INTRODUCTION -->
 
-    <h1>To My Special One</h1>
+    <div class="small">
+        A LITTLE SURPRISE FOR YOU ❤️
+    </div>
+
+    <h1>To my Cuddlebug ❤️</h1>
 
     <p class="subtitle">
-        Before the year ends, there's something I want you to know...
+        Cheers to my beloved...
     </p>
 
+
+    <!-- ENVELOPE -->
+
     <div id="welcome">
-        <div class="envelope" onclick="openMessage()">💌</div>
-        <div class="click">TAP THE LETTER TO OPEN</div>
+
+        <div class="envelope" onclick="openMessage()">
+            💌
+        </div>
+
+        <div class="click">
+            TAP THE LETTER TO OPEN
+        </div>
+
     </div>
+
+
+    <!-- ROMANTIC MESSAGE -->
 
     <div class="message" id="message">
 
@@ -241,11 +368,52 @@ canvas {
             With Love, Always ❤️
         </div>
 
-        <button onclick="celebrate()">
+        <button onclick="playSurprise()">
             Make a wish with me ✨
         </button>
 
     </div>
+
+
+    <!-- VIDEO SURPRISE -->
+
+    <div class="video-section" id="videoSection">
+
+        <h2>
+            One More Surprise For You ❤️
+        </h2>
+
+        <p>
+            Because some wishes deserve a little more magic...
+        </p>
+
+        <video
+            id="loveVideo"
+            controls
+            playsinline
+            preload="metadata"
+        >
+
+            <source src="./Felza.mp4" type="video/mp4">
+
+            Your browser does not support HTML5 video.
+
+        </video>
+
+        <p id="videoError" class="video-error" aria-live="polite"></p>
+
+        <p class="video-footer">
+            ❤️ Made with love, just for you ❤️
+        </p>
+
+        <button onclick="replayVideo()">
+            Watch again ❤️
+        </button>
+
+    </div>
+
+
+    <!-- FOOTER -->
 
     <div class="footer">
         MADE WITH LOVE, JUST FOR YOU ❤️
@@ -253,94 +421,282 @@ canvas {
 
 </div>
 
+
 <script>
 
-// Open the romantic letter
+// =====================================
+// 1. OPEN THE ROMANTIC LETTER
+// =====================================
+
 function openMessage() {
+
     document.getElementById("welcome").style.display = "none";
+
     document.getElementById("message").style.display = "block";
+
     celebrate();
+
 }
 
-// Floating hearts
+
+// =====================================
+// 2. FLOATING HEARTS
+// =====================================
+
 function createHeart() {
+
     const heart = document.createElement("div");
+
     heart.className = "heart";
-    heart.innerHTML = ["❤️","💕","💗","✨","💖"][
+
+    heart.innerHTML = ["❤️", "💕", "💗", "✨", "💖"][
         Math.floor(Math.random() * 5)
     ];
 
     heart.style.left = Math.random() * 100 + "vw";
+
     heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
     heart.style.animationDuration = (5 + Math.random() * 5) + "s";
 
     document.body.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 10000);
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+
 }
 
 setInterval(createHeart, 700);
 
-// Fireworks
+
+// =====================================
+// 3. FIREWORKS SETUP
+// =====================================
+
 const canvas = document.getElementById("fireworks");
+
 const ctx = canvas.getContext("2d");
 
 function resize() {
+
     canvas.width = window.innerWidth;
+
     canvas.height = window.innerHeight;
+
 }
 
 resize();
+
 window.addEventListener("resize", resize);
 
 let particles = [];
 
+
+// =====================================
+// 4. CREATE FIREWORK BURST
+// =====================================
+
 function burst(x, y) {
+
     for (let i = 0; i < 55; i++) {
+
         const angle = Math.random() * Math.PI * 2;
+
         const speed = Math.random() * 5 + 1;
 
         particles.push({
-            x, y,
+
+            x: x,
+
+            y: y,
+
             vx: Math.cos(angle) * speed,
+
             vy: Math.sin(angle) * speed,
+
             life: 100,
+
             hue: Math.random() * 360
+
         });
+
     }
+
 }
 
+
+// =====================================
+// 5. ANIMATE FIREWORKS
+// =====================================
+
 function animate() {
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    particles.forEach((p, i) => {
+    for (let i = particles.length - 1; i >= 0; i--) {
+
+        const p = particles[i];
+
         p.x += p.vx;
+
         p.y += p.vy;
+
         p.vy += 0.025;
+
         p.life--;
 
-        ctx.fillStyle = `hsla(${p.hue},100%,70%,${p.life/100})`;
+        ctx.fillStyle = `hsla(${p.hue}, 100%, 70%, ${p.life / 100})`;
+
         ctx.beginPath();
+
         ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+
         ctx.fill();
 
-        if (p.life <= 0) particles.splice(i, 1);
-    });
+        if (p.life <= 0) {
+
+            particles.splice(i, 1);
+
+        }
+
+    }
 
     requestAnimationFrame(animate);
+
 }
 
 animate();
 
+
+// =====================================
+// 6. CELEBRATION FIREWORKS
+// =====================================
+
 function celebrate() {
+
     for (let i = 0; i < 9; i++) {
+
         setTimeout(() => {
+
             burst(
                 Math.random() * canvas.width,
-                Math.random() * canvas.height * .7
+                Math.random() * canvas.height * 0.7
             );
+
         }, i * 350);
+
     }
+
+}
+
+
+// =====================================
+// 7. PLAY THE VIDEO SURPRISE
+// =====================================
+
+function playSurprise() {
+
+    // Hide the romantic message
+
+    document.getElementById("message").style.display = "none";
+
+
+    // Show the video section
+
+    const videoSection = document.getElementById("videoSection");
+
+    videoSection.style.display = "block";
+
+
+    // Get the video element
+
+    const video = document.getElementById("loveVideo");
+
+    const errorMessage = document.getElementById("videoError");
+
+
+    // Clear previous error messages
+
+    errorMessage.textContent = "";
+
+
+    // Show the video and scroll to it
+
+    videoSection.scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "center"
+
+    });
+
+
+    // Load and play the video
+
+    video.load();
+
+    const playPromise = video.play();
+
+    if (playPromise !== undefined) {
+
+        playPromise.catch(error => {
+
+            console.error("Video playback error:", error);
+
+            errorMessage.textContent =
+                "Tap the play button to watch your surprise ❤️";
+
+        });
+
+    }
+
+}
+
+
+// =====================================
+// 8. VIDEO LOADING ERROR HANDLING
+// =====================================
+
+const loveVideo = document.getElementById("loveVideo");
+
+loveVideo.addEventListener("error", function() {
+
+    const errorMessage = document.getElementById("videoError");
+
+    if (loveVideo.error) {
+
+        console.error("Video error code:", loveVideo.error.code);
+
+        errorMessage.textContent =
+            "The video could not be loaded. Please check Felza.mp4 and its format.";
+
+    }
+
+});
+
+
+// =====================================
+// 9. REPLAY VIDEO
+// =====================================
+
+function replayVideo() {
+
+    const video = document.getElementById("loveVideo");
+
+    document.getElementById("videoError").textContent = "";
+
+    video.currentTime = 0;
+
+    video.play().catch(error => {
+
+        console.error("Replay error:", error);
+
+        document.getElementById("videoError").textContent =
+            "Tap play to watch your video ❤️";
+
+    });
+
 }
 
 </script>
